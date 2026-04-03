@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+}
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 40px;
+    text-align: center;
+}
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+button:hover {
+    background: #c2185b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Clínica Estética ✨</h2>
+
+<form method="POST">
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+
+<!-- Calendario -->
+<input type="date" name="fecha" required value="{{fecha if fecha else ''}}">
+
+<!-- Servicio -->
+<select name="servicio" required>
+<option value="">Selecciona servicio</option>
+<option value="Limpieza facial" {{'selected' if servicio=='Limpieza facial' else ''}}>
+    Limpieza facial
+</option>
+<option value="Limpieza facial profunda" {{'selected' if servicio=='Limpieza facial profunda' else ''}}>
+    Limpieza facial profunda
+</option>
+</select>
+
+<!-- Horas -->
+<select name="hora" required>
+{% for h in horas %}
+<option>{{h}}</option>
+{% endfor %}
+</select>
+
+<button type="submit">Reservar</button>
+
+</form>
+
+<p>{{mensaje}}</p>
+
+</div>
+
+</body>
+</html>

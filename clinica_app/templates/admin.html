@@ -1,0 +1,5 @@
+<h2>Agenda 📅</h2>
+
+{% for r in reservas %}
+<p>{{r.Fecha}} - {{r.Hora}} → {{r.Nombre}} ({{r.Servicio}})</p>
+{% endfor %}
